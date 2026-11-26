@@ -2,6 +2,8 @@
 
 Next.js storefront and Express API backed by PostgreSQL 17 and Prisma 7. The app sells continuous-stock merchandise and batch products with preset sizes and optional embroidery, using manual QRIS/bank verification and campus pickup.
 
+Live: https://ekrafmipaugm.web.id/
+ 
 ## Local start
 
 1. Copy `.env.example` to `.env`; set a random `SESSION_SECRET` and private `ADMIN_PANEL_PATH`.
