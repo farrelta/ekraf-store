@@ -1,3 +1,4 @@
+import { demoMode, demoResponse, demoBlockedMessage } from "./demo-data";
 export type ValidationIssue = { path: string; message: string };
 export class RequestError extends Error {
   status: number;
@@ -29,6 +30,12 @@ export class RequestError extends Error {
 }
 
 export async function fetchJson(url:string,options:RequestInit={}) {
+  if(demoMode) {
+    if(options.method && !["GET","HEAD"].includes(options.method.toUpperCase()))throw new Error(demoBlockedMessage);
+    const demo=demoResponse(url);
+    if(demo.status!==200)throw new RequestError(demo.status,demo.body);
+    return structuredClone(demo.body);
+  }
   const controller=new AbortController();
   const abort=()=>controller.abort(options.signal?.reason);
   if(options.signal?.aborted)abort();

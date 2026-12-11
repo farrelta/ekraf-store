@@ -1,5 +1,6 @@
 import { cache } from "react";
 import type { Product } from "./types";
+import { demoMode, demoResponse } from "./demo-data";
 
 export type CatalogPage = {
   products: Product[];
@@ -8,6 +9,10 @@ export type CatalogPage = {
 };
 
 async function read(path: string) {
+  if (demoMode) {
+    const demo = demoResponse(path);
+    return new Response(JSON.stringify(demo.body), { status: demo.status, headers: { "Content-Type": "application/json" } });
+  }
   return fetch(new URL(path, process.env.API_INTERNAL_ORIGIN || "http://127.0.0.1:3000"), {
     next: { revalidate: 30 },
     signal: AbortSignal.timeout(4000),
