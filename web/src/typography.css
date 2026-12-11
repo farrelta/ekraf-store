@@ -19,7 +19,7 @@ p { text-wrap:pretty; }
 .product-tile p { font-size:var(--type-support); line-height:1.5; }
 .product-detail-copy > .product-price { font-size:23px; font-weight:600; line-height:1.3; margin:22px 0; }
 .product-detail-copy .variant-choice legend,.product-detail-copy .variant-choice label { font-size:var(--type-support); }
-:is(.button-primary,.button-secondary,.button-light,.button-outline-light,.button-danger) { font-size:var(--type-label); }
+:is(.button-primary,.button-secondary,.button-light,.button-outline-light,.button-danger,.cancel-order-button) { font-size:var(--type-label); }
 :is(.detail-assurance,.payment-help,.payment-form > p,.payment-destination small,.pay-instructions,.contact-summary dt) { font-size:var(--type-support); line-height:1.6; }
 .order-summary,.summary-item > small,.cart-item p,.order-list-row p { font-size:var(--type-support); line-height:1.6; }
 .announcement > div > strong { font-size:var(--type-support); line-height:1.4; }

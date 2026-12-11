@@ -19,3 +19,4 @@ api/storage/
 web/public/test-fixtures/
 skills-lock.json
 DESIGN.md
+.next-demo/

@@ -201,3 +201,18 @@ After `npm run e2e:prepare` and starting the isolated test frontend, run `python
 ## Product and QRIS image uploads
 
 Run `python web/test/images.py` with the isolated seeded E2E server running. It creates one temporary zero-stock product, uploads/removes/reorders real images, publishes the product for shop-cover/detail-gallery checks, and exercises detail thumbnails, unboxed arrows, keyboard, synthesized touch swipes, and responsive resizing. It then adds a clearly labeled test QRIS method. Cleanup deletes its unused product and disables its test payment method; uploaded test media stays in the ignored isolated media folder. No payment is made. The API integration suite additionally covers permission/CSRF checks, corrupt/oversized files, public caching, gallery limits, cover compatibility, and cross-purpose image rejection.
+
+## Presentation demo
+
+Start Docker Desktop. From the repository root, run `npm run demo:prepare`, `npm run demo:start`, and `npm run demo:check`.
+
+- Storefront: http://127.0.0.1:5188
+- Admin: http://127.0.0.1:5188/ekraf-demo-admin-panel
+- Run `npm run demo:info` for both demo logins. The password is saved in the ignored `.env.demo` file.
+- Use separate browser profiles or a private window for admin. The two logins share a demo cookie within each browser profile.
+- Upload `api/storage/demo/sample-proof.png` for the simulated payment.
+- The demo PostgreSQL container is `ekraf-presentation-db` on loopback port 55438. The demo API runs on port 3920. Uploads and logs use `api/storage/demo`.
+
+To restart, run `npm run demo:stop` and `npm run demo:start`. To restore the presentation fixtures, run `npm run demo:reset`. It replenishes fixture stock, refreshes the batch window, and leaves one seeded presentation proof pending. It preserves order history.
+
+For the demo, add a keychain and a faculty jacket to the same cart. Select the 50% batch deposit, continue to payment, and upload the sample proof. In admin, open Payment Verification, review and approve the proof, then mark the keychain ready or collected from the order page.

@@ -254,8 +254,14 @@ export function StoreLayout({
                 <span>{cart.reduce((n, l) => n + l.quantity, 0)}</span>
               )}
             </Link>
-            <Link className="button-secondary desktop-only" href="/orders">
-              My Orders
+            <Link
+              className="orders-nav-icon desktop-only"
+              href="/orders"
+              aria-label="My Orders"
+              title="My Orders"
+              aria-current={pathname === "/orders" ? "page" : undefined}
+            >
+              <Icon name="orders" />
             </Link>
             <Link className="desktop-only small" href="/account">My account</Link>
             {ready && user ? (
@@ -390,5 +396,5 @@ export function SessionFeedback() {
   const {sessionError,refreshAuth}=useStore();
   const [busy,setBusy]=useState(false);
   if(!sessionError&&!busy)return null;
-  return <div className="form-error-summary session-feedback" role={busy ? "status" : "alert"}><p>{sessionError || "Loading your session…"}</p><button type="button" disabled={busy} onClick={async()=>{setBusy(true);try{await refreshAuth();}catch{}finally{setBusy(false);}}}>Retry session</button></div>;
+  return <div className="form-error-summary session-feedback" role={busy ? "status" : "alert"}><p>{sessionError || "Loading your session…"}</p><button type="button" className="button-secondary" disabled={busy} onClick={async()=>{setBusy(true);try{await refreshAuth();}catch{}finally{setBusy(false);}}}>Retry session</button></div>;
 }

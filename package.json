@@ -19,9 +19,16 @@
     "e2e:dev": "node scripts/e2e.mjs dev",
     "e2e:stop": "node scripts/e2e.mjs stop",
     "e2e:info": "node scripts/e2e.mjs info",
-    "e2e:check": "node scripts/e2e.mjs check"
+    "e2e:check": "node scripts/e2e.mjs check",
+    "demo:prepare": "npm run build --workspace api && node scripts/e2e.mjs prepare --demo",
+    "demo:start": "node scripts/e2e.mjs start --demo",
+    "demo:reset": "node scripts/e2e.mjs reset --demo",
+    "demo:stop": "node scripts/e2e.mjs stop --demo",
+    "demo:info": "node scripts/e2e.mjs info --demo",
+    "demo:check": "node scripts/e2e.mjs check --demo"
   },
   "devDependencies": {
+    "@types/node": "^26.6.12",
     "concurrently": "^9.2.1"
   },
   "engines": {

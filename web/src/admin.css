@@ -134,9 +134,6 @@
   background: var(--green);
   border-color: var(--green);
 }
-.admin-shell .button-secondary {
-  background: white;
-}
 .admin-shell input,
 .admin-shell select,
 .admin-shell textarea {

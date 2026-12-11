@@ -57,20 +57,26 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     },
     [],
   );
-  const refreshAuth = useCallback(async () => {
+  const authRequest = useRef<Promise<void> | null>(null);
+  const refreshAuth = useCallback(() => {
+    if (authRequest.current) return authRequest.current;
     setSessionError("");
-    try {
-      // Establish the session cookie before another request can create a competing session.
-      const c = await fetchJson("/api/csrf");
-      const m = await fetchJson("/api/auth/me");
-      csrfRef.current = c.token;
-      setCsrf(c.token);
-      setUser(m.user);
-      setReady(true);
-    } catch(error) {
-      setSessionError(error instanceof Error ? error.message : "Could not load your session. Please retry.");
-      throw error;
-    }
+    // Share initialization so a double mount cannot create competing session cookies.
+    const request = (async () => {
+      try {
+        const c = await fetchJson("/api/csrf");
+        const m = await fetchJson("/api/auth/me");
+        csrfRef.current = c.token;
+        setCsrf(c.token);
+        setUser(m.user);
+        setReady(true);
+      } catch (error) {
+        setSessionError(error instanceof Error ? error.message : "Could not load your session. Please retry.");
+        throw error;
+      }
+    })().finally(() => { authRequest.current = null; });
+    authRequest.current = request;
+    return request;
   }, []);
   useEffect(() => {
     try {

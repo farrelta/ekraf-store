@@ -129,12 +129,10 @@ export function ShopPage({ initialCatalog = null }: { initialCatalog?: CatalogPa
         </section>
         <section id="collection" className="collection">
           <div className="collection-heading">
-            <div>
-              <small className="eyebrow">
-                COLLECTION
-              </small>
-              <h2>Shop the collection</h2>
-            </div>
+            <small className="eyebrow">COLLECTION</small>
+            <h2>Shop the collection</h2>
+          </div>
+          <div className="collection-toolbar">
             <form
               className="compact-search"
               onSubmit={(e) => {

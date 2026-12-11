@@ -726,7 +726,6 @@ export function AdminPage({ section, id }: { section: string; id?: string }) {
                         className="button-secondary export-button"
                         href={`/api/admin/${section}/export?${search}`}
                       >
-                        <Icon name="upload" size={15} />
                         Export CSV
                       </a>
                     )}
